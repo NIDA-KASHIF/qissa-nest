@@ -8,7 +8,9 @@ window.QN_STORIES = [
     lesson: "Keep doing what is right, even when people laugh. Allah keeps safe those who trust Him.",
     sources: "Surah Hud 11:25–48 · Al-Qamar 54:9–15 · Al-Ankabut 29:14 · Al-Mu'minun 23:27–29 · Surah Nuh 71",
     scene: "ark",
-    audio: "audio/night-1.mp3", // narration by ElevenLabs (voice: Sakshi). Missing file = phone voice instead.
+    audio: "audio/night-1.mp3",
+    // second at which each paragraph starts in the narration (matched to pauses in the audio)
+    beatTimes: [0,13.96,22.93,34.41,59.1,78.11,83.54,93.51,103.59,114.74,123.41,139.3,148.98,163.63,168.81,181.28,194.59,221.85,233.9,248.29,266.81,280.03,286.24], // narration by ElevenLabs (voice: Sakshi). Missing file = phone voice instead.
     parts: [
       { scene: "intro", scenes: ["intro"], title: "", text: [
         "Bismillah. Are you cosy? Are you snuggled up? Tonight's story is about a very patient man, a very big boat, and a whole lot of water. Let's begin."
