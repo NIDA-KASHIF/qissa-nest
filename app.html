@@ -4,6 +4,7 @@
 <title>Qissa Nest — My stories</title>
 <script src="config.js"></script>
 <script src="stories/stories.js"></script>
+<script src="stories/scenes.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -61,7 +62,7 @@ const sb=!DEMO&&window.supabase?window.supabase.createClient(CFG.SUPABASE_URL,CF
 let progress=[];const V=$('#v');
 if(DEMO)$('#banner').innerHTML='<div class="banner">Demo mode: sign-in and payment checks are off until config.js is filled in. Progress is saved on this device only.</div>';
 
-function show(html){V.innerHTML=html;V.style.animation='none';V.offsetHeight;V.style.animation='';window.scrollTo(0,0)}
+function show(html){V.innerHTML=html;if(matchMedia('(prefers-reduced-motion: reduce)').matches)V.querySelectorAll('svg').forEach(x=>x.pauseAnimations&&x.pauseAnimations());V.style.animation='none';V.offsetHeight;V.style.animation='';window.scrollTo(0,0)}
 
 /* ---------- sign in ---------- */
 function loginView(msg=''){
@@ -118,8 +119,8 @@ function speak(text,btn){if(!('speechSynthesis' in window))return;
  u.onend=()=>btn.textContent='▶ Read aloud';speechSynthesis.speak(u);btn.textContent='■ Stop'}
 
 function player(s){let k=0;
- const page=()=>{const p=s.parts[k];
-  show(`<button class="link" id="lib">← All stories</button><div class="scene">${ARK}</div>
+ const page=()=>{const p=s.parts[k];const art=(window.QN_SCENES||{})[p.scene]||ARK;
+  show(`<button class="link" id="lib">← All stories</button><div class="scene">${art}</div>
   <p class="note" style="margin:0 0 4px">Night ${s.night} · ${esc(s.title)}</p>${p.title?`<h2>${esc(p.title)}</h2>`:`<h2>${esc(s.title)}</h2>`}
   <div class="page">${p.text.map(t=>`<p>${esc(t)}</p>`).join('')}</div>
   <button class="tts" id="tts">▶ Read aloud</button>
@@ -132,7 +133,7 @@ function player(s){let k=0;
  page()}
 
 function dua(s){const d=s.dua;
- show(`<p class="note" style="margin:0 0 4px">Dua of the night</p><h2>Say it with me</h2>
+ show(`<div class="scene">${(window.QN_SCENES||{}).aboard||ARK}</div><p class="note" style="margin:0 0 4px">Dua of the night</p><h2>Say it with me</h2>
  <div class="card dua"><div class="ar">${esc(d.arabic)}</div><p style="text-align:center;font-weight:800;font-size:20px;margin:6px 0">${esc(d.say)}</p><p style="text-align:center;margin:0">${esc(d.meaning)}</p></div>
  <p class="note" style="margin-top:14px">${esc(d.when)} (${esc(d.ref)})</p>
  <button class="tts" id="tts">▶ Hear it</button>
@@ -152,7 +153,7 @@ function quiz(s){let k=0,score=0;
  ask()}
 
 function finish(s,score){
- show(`<div class="scene">${ARK}</div><h1 style="text-align:center">Mashallah!</h1><div class="stars">${'★'.repeat(score)}${'☆'.repeat(3-score)}</div>
+ show(`<div class="scene">${(window.QN_SCENES||{}).morning||ARK}</div><h1 style="text-align:center">Mashallah!</h1><div class="stars">${'★'.repeat(score)}${'☆'.repeat(3-score)}</div>
  <p class="sub" style="text-align:center">Night ${s.night} done. Your streak is <b style="color:var(--gold)">${streak()} ${streak()===1?'night':'nights'}</b>.</p>
  <div class="card"><p style="margin:0"><b>Tonight's lesson:</b> ${esc(s.lesson)}</p></div>
  <div class="pager"><button class="cta" id="nx">Back to stories</button></div><p class="note" style="text-align:center">Goodnight. Fi amanillah.</p>`);
