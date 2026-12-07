@@ -38,6 +38,8 @@ button,input{font:inherit}button{cursor:pointer}:focus-visible{outline:3px solid
 .scene{border-radius:22px;overflow:hidden;background:linear-gradient(#1c3f8a,#0c1e4d);margin-bottom:16px}.scene svg{display:block;width:100%;height:auto}
 .page p{font-size:19px;line-height:1.7;margin:0 0 14px}
 .pager{display:flex;gap:10px;align-items:center;margin-top:18px}.pager .cta{flex:1}
+.prog{height:6px;background:#ffffff1f;border-radius:6px;overflow:hidden;margin:6px 0 0}.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--lav),var(--gold));transition:width .4s}
+.scene svg{animation:fade .5s ease}@keyframes fade{from{opacity:.2}to{opacity:1}}
 .dots{display:flex;gap:6px;justify-content:center;margin:14px 0}.dots i{width:8px;height:8px;border-radius:50%;background:#ffffff33}.dots i.on{background:var(--gold)}
 .tts{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid #ffffff40;background:none;color:var(--ink);font-weight:700}
 .dua .ar{font-size:34px;line-height:1.8;text-align:center;direction:rtl;font-family:"Amiri","Scheherazade New","Noto Naskh Arabic",serif}
@@ -118,19 +120,31 @@ function speak(text,btn){if(!('speechSynthesis' in window))return;
  const u=new SpeechSynthesisUtterance(text);if(voice)u.voice=voice;u.rate=.9;u.pitch=1.05;
  u.onend=()=>btn.textContent='▶ Read aloud';speechSynthesis.speak(u);btn.textContent='■ Stop'}
 
-function player(s){let k=0;
- const page=()=>{const p=s.parts[k];const art=(window.QN_SCENES||{})[p.scene]||ARK;
-  show(`<button class="link" id="lib">← All stories</button><div class="scene">${art}</div>
-  <p class="note" style="margin:0 0 4px">Night ${s.night} · ${esc(s.title)}</p>${p.title?`<h2>${esc(p.title)}</h2>`:`<h2>${esc(s.title)}</h2>`}
-  <div class="page">${p.text.map(t=>`<p>${esc(t)}</p>`).join('')}</div>
-  <button class="tts" id="tts">▶ Read aloud</button>
-  <div class="dots">${s.parts.map((_,j)=>`<i class="${j===k?'on':''}"></i>`).join('')}</div>
-  <div class="pager">${k>0?'<button class="cta ghost" id="prev" style="flex:.5">Back</button>':''}<button class="cta" id="nx">${k<s.parts.length-1?'Next':'Learn the dua'}</button></div>`);
-  $('#lib').onclick=()=>{speechSynthesis?.cancel();library()};
-  $('#tts').onclick=e=>speak(p.text.join(' '),e.currentTarget);
-  if($('#prev'))$('#prev').onclick=()=>{speechSynthesis?.cancel();k--;page()};
-  $('#nx').onclick=()=>{speechSynthesis?.cancel();if(k<s.parts.length-1){k++;page()}else dua(s)}};
- page()}
+function player(s){
+ const beats=[];s.parts.forEach(p=>p.text.forEach((t,j)=>beats.push({t,title:p.title||s.title,scene:(p.scenes&&p.scenes[j])||p.scene})));
+ const SC=window.QN_SCENES||{};let k=0,auto=false;
+ const stopVoice=()=>{try{speechSynthesis.cancel()}catch(e){}};
+ const render=()=>{const b=beats[k];
+  show(`<button class="link" id="lib">← All stories</button>
+  <div class="scene" id="scn">${SC[b.scene]||ARK}</div>
+  <p class="note" style="margin:0 0 4px">Night ${s.night} · ${esc(b.title)}</p>
+  <div class="page"><p style="font-size:21px">${esc(b.t)}</p></div>
+  <div class="prog"><i style="width:${((k+1)/beats.length*100).toFixed(1)}%"></i></div>
+  <div class="pager">${k>0?'<button class="cta ghost" id="prev" style="flex:.45" aria-label="Back">◀</button>':''}
+   <button class="cta" id="play" style="flex:1">${auto?'❚❚ Pause':'▶ Play story'}</button>
+   <button class="cta ghost" id="nx" style="flex:.45" aria-label="Next">▶▶</button></div>`);
+  $('#lib').onclick=()=>{auto=false;stopVoice();library()};
+  if($('#prev'))$('#prev').onclick=()=>{auto=false;stopVoice();k--;render()};
+  $('#nx').onclick=()=>{auto=false;stopVoice();next()};
+  $('#play').onclick=()=>{auto=!auto;if(auto)read();else{stopVoice();render()}};
+  if(auto)read()};
+ const next=()=>{if(k<beats.length-1){k++;render()}else{auto=false;stopVoice();dua(s)}};
+ const read=()=>{const btn=$('#play');if(btn)btn.textContent='❚❚ Pause';
+  if(!('speechSynthesis' in window)){setTimeout(()=>auto&&next(),Math.max(4000,beats[k].t.length*60));return}
+  stopVoice();const u=new SpeechSynthesisUtterance(beats[k].t);if(voice)u.voice=voice;u.rate=.88;u.pitch=1.05;
+  const my=k;u.onend=()=>{if(auto&&k===my)setTimeout(()=>auto&&k===my&&next(),700)};
+  speechSynthesis.speak(u)};
+ render()}
 
 function dua(s){const d=s.dua;
  show(`<div class="scene">${(window.QN_SCENES||{}).aboard||ARK}</div><p class="note" style="margin:0 0 4px">Dua of the night</p><h2>Say it with me</h2>

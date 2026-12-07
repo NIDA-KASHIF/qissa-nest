@@ -116,6 +116,94 @@
       <rect x="40" y="140" width="190" height="40" rx="14" fill="#7b5b8f"/><rect x="50" y="118" width="70" height="34" rx="14" fill="#fff4e0"/>
       <path d="M70 150 Q140 132 230 150 V180 H40Z" fill="#9c7bd1"/>
       ${["z", "z", "Z"].map((t, i) => `<text x="${120 + i * 14}" y="${110 - i * 14}" font-family="Fredoka,Nunito,sans-serif" font-weight="700" font-size="${14 + i * 4}" fill="#f5c04a" opacity="0">${t}<animate attributeName="opacity" values="0;1;0" dur="3s" begin="${i * .8}s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="0 0;6 -10" dur="3s" begin="${i * .8}s" repeatCount="indefinite"/></text>`).join("")}`),
+
+    idols: wrap(`${stars([[60, 30, 1.5, 3], [330, 40, 1.5, 2.6]])}
+      <path d="M0 170 Q200 150 400 168 V220 H0Z" fill="#3a2b52"/>
+      ${[[120, 1], [200, 1.25], [280, 1]].map(([x, sc], i) => `<g transform="translate(${x} 172) scale(${sc})"><rect x="-14" y="-50" width="28" height="50" rx="6" fill="#7a7486"/><circle cx="0" cy="-58" r="12" fill="#7a7486"/><rect x="-18" y="-4" width="36" height="8" rx="2" fill="#5f5a6b"/>
+        <text x="20" y="-62" font-family="Fredoka,Nunito,sans-serif" font-weight="700" font-size="18" fill="#f5c04a" opacity="0">?<animate attributeName="opacity" values="0;1;0" dur="2.4s" begin="${i * .8}s" repeatCount="indefinite"/></text></g>`).join("")}
+      <path d="M0 196 Q200 184 400 198 V220 H0Z" fill="#241a36"/>`, "url(#qnDusk)"),
+
+    daynight: wrap(`<rect width="400" height="220" fill="url(#qnDay)"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;.35;.5;.85;1" dur="8s" repeatCount="indefinite"/></rect>
+      <g><animateTransform attributeName="transform" type="rotate" values="0 200 230;360 200 230" dur="8s" repeatCount="indefinite"/>
+        <circle cx="200" cy="60" r="22" fill="#ffd34d"/><circle cx="200" cy="400" r="18" fill="#fff1c1"/></g>
+      <path d="M0 170 Q200 150 400 168 V220 H0Z" fill="#4b3a66"/>
+      ${[[70, 130, 60], [170, 120, 70], [280, 132, 58]].map(([x, y, w]) => `<g><rect x="${x}" y="${y}" width="${w}" height="${175 - y}" fill="#5a4878"/><path d="M${x - 6} ${y} L${x + w / 2} ${y - 24} L${x + w + 6} ${y}Z" fill="#3a2b52"/><rect x="${x + w / 2 - 7}" y="${y + 12}" width="14" height="12" fill="#ffcf6a"/></g>`).join("")}`),
+
+    years: wrap(`${stars([[50, 40, 1.5, 3], [350, 50, 1.5, 2.4], [300, 180, 1.2, 2.8]])}
+      ${[0, 1, 2, 3, 4].map(i => `<g opacity="0"><animate attributeName="opacity" values="0;1;0" dur="2.5s" begin="${i * .5}s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="${60 + i * 60} 200;${40 + i * 70} 40" dur="2.5s" begin="${i * .5}s" repeatCount="indefinite"/>
+        <rect x="-16" y="-20" width="32" height="40" rx="4" fill="#fff8ec"/><rect x="-16" y="-20" width="32" height="10" rx="3" fill="#e66a6a"/></g>`).join("")}
+      <text x="200" y="125" text-anchor="middle" font-family="Fredoka,Nunito,sans-serif" font-weight="700" font-size="64" fill="#f5c04a">950</text>
+      <text x="200" y="155" text-anchor="middle" font-family="Fredoka,Nunito,sans-serif" font-weight="600" font-size="20" fill="#f3eefc">years of patience</text>`),
+
+    laugh: wrap(`<path d="M0 170 Q200 150 400 168 V220 H0Z" fill="#3a2b52"/>
+      ${[60, 110, 160, 240, 290, 340].map((x, i) => `<g transform="translate(${x} 205)"><g><animateTransform attributeName="transform" type="translate" values="0 0;0 -3;0 0;0 -2;0 0" dur=".6s" begin="${i * .1}s" repeatCount="indefinite"/>
+        <path d="M-14 0 Q-14 -34 0 -34 Q14 -34 14 0Z" fill="#241a36"/><circle cx="0" cy="-42" r="10" fill="#241a36"/></g></g>`).join("")}
+      ${[["Ha ha!", 90, 120], ["Hee hee!", 230, 100], ["Ha!", 320, 130]].map(([t, x, y], i) => `<text x="${x}" y="${y}" font-family="Fredoka,Nunito,sans-serif" font-weight="700" font-size="22" fill="#f3eefc" opacity="0">${t}<animate attributeName="opacity" values="0;1;0" dur="2s" begin="${i * .6}s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="0 0;0 -14" dur="2s" begin="${i * .6}s" repeatCount="indefinite"/></text>`).join("")}`, "url(#qnDusk)"),
+
+    plan: wrap(`<circle cx="200" cy="40" r="80" fill="url(#qnGlow)"><animate attributeName="r" values="70;95;70" dur="4s" repeatCount="indefinite"/></circle>
+      ${stars([[60, 40, 1.5, 3], [340, 30, 1.5, 2.4], [120, 70, 1.2, 2]])}
+      <path d="M0 170 Q120 150 240 165 T400 160 V220 H0Z" fill="#3c6b4e"/>
+      <g transform="translate(200 150)" fill="none" stroke="#ffe7a8" stroke-width="3" stroke-dasharray="8 6"><path d="M-90 0 h180 l-30 32 h-120Z"><animate attributeName="stroke-dashoffset" values="0;-56" dur="2s" repeatCount="indefinite"/></path><rect x="-45" y="-34" width="90" height="34" rx="4"><animate attributeName="stroke-dashoffset" values="0;56" dur="2s" repeatCount="indefinite"/></rect></g>`),
+
+    dryland: wrap(`<circle cx="320" cy="55" r="26" fill="#ffc94d"><animate attributeName="r" values="26;29;26" dur="2.5s" repeatCount="indefinite"/></circle>
+      <path d="M0 165 Q120 140 240 160 T400 150 V220 H0Z" fill="#e3c27a"/><path d="M0 195 Q200 182 400 198 V220 H0Z" fill="#d1ad62"/>
+      <g transform="translate(190 150)">${ark}</g>
+      <g><animateTransform attributeName="transform" type="translate" values="-30 0;430 0" dur="6s" repeatCount="indefinite"/><g transform="translate(0 192)"><circle r="9" fill="none" stroke="#9a7a3a" stroke-width="3"><animateTransform attributeName="transform" type="rotate" values="0;360" dur="1s" repeatCount="indefinite"/></circle></g></g>
+      <text x="300" y="120" font-family="Fredoka,Nunito,sans-serif" font-weight="700" font-size="16" fill="#8a6a2a">No sea here!</text>`, "url(#qnDay)"),
+
+    giggle: wrap(`<path d="M0 170 Q120 150 240 165 T400 160 V220 H0Z" fill="#7cc47a"/>
+      <g transform="translate(250 150)">${ark}</g>
+      ${[40, 80, 120].map((x, i) => `<g transform="translate(${x} 212)"><g><animateTransform attributeName="transform" type="translate" values="0 0;0 -3;0 0" dur=".5s" begin="${i * .15}s" repeatCount="indefinite"/><path d="M-14 0 Q-14 -34 0 -34 Q14 -34 14 0Z" fill="#355a3c"/><circle cx="0" cy="-42" r="10" fill="#355a3c"/><path d="M8 -26 L26 -40" stroke="#355a3c" stroke-width="5" stroke-linecap="round"/></g></g>`).join("")}
+      <text x="150" y="110" font-family="Fredoka,Nunito,sans-serif" font-weight="700" font-size="18" fill="#22204a" opacity="0">A boat? Here?<animate attributeName="opacity" values="0;1;1;0" dur="3s" repeatCount="indefinite"/></text>`, "url(#qnDay)"),
+
+    buildnight: wrap(`${stars([[40, 30, 2, 3], [120, 50, 1.5, 2.4], [260, 25, 2, 3.6], [360, 60, 1.6, 2.8]])}${moon(70, 60, 20, "#141d44")}
+      <path d="M0 170 Q120 150 240 165 T400 160 V220 H0Z" fill="#2f5a40"/>
+      <g transform="translate(210 150)">${ark}</g>
+      <circle cx="320" cy="150" r="40" fill="url(#qnGlow)"><animate attributeName="opacity" values=".6;1;.6" dur="1.5s" repeatCount="indefinite"/></circle>
+      <g transform="translate(320 140)"><rect x="-6" y="-14" width="12" height="16" rx="3" fill="#ffd27f"/><rect x="-8" y="-18" width="16" height="5" fill="#8c6236"/></g>
+      <text x="200" y="208" text-anchor="middle" font-family="Fredoka,Nunito,sans-serif" font-weight="600" font-size="15" fill="#f3eefc">Allah sees</text>`),
+
+    flood: wrap(`${rain(30)}
+      <path d="M0 170 Q200 155 400 172 V220 H0Z" fill="#3c6b4e"/>
+      ${[80, 200, 320].map((x, i) => `<g transform="translate(${x} 175)"><path d="M-6 0 Q0 -30 6 0Z" fill="#6fb3ff"><animateTransform attributeName="transform" type="scale" values="1 .3;1 1.4;1 .3" dur="1.2s" begin="${i * .3}s" repeatCount="indefinite"/></path></g>`).join("")}
+      <rect x="0" y="200" width="400" height="40" fill="#2b62b8" opacity=".85"><animate attributeName="y" values="205;175;205" dur="6s" repeatCount="indefinite"/></rect>`, "url(#qnStorm)"),
+
+    pairs: wrap(`${rain(12)}
+      <path d="M0 185 Q200 172 400 188 V220 H0Z" fill="#3c6b4e"/>
+      ${[["elephant", 70, .9], ["giraffe", 175, .9], ["rabbit", 260, 1.2], ["sheep", 335, 1]].map(([k, x, sc], i) => `<g transform="translate(${x} 192)"><g><animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur="1s" begin="${i * .25}s" repeatCount="indefinite"/>
+        <g transform="translate(-14 0) scale(${sc})">${animals[k]()}</g><g transform="translate(10 4) scale(${sc * .88})">${animals[k]()}</g></g></g>`).join("")}
+      <text x="200" y="40" text-anchor="middle" font-family="Fredoka,Nunito,sans-serif" font-weight="700" font-size="20" fill="#f3eefc">Two of every kind</text>`, "url(#qnStorm)"),
+
+    bismillah: wrap(`${rain(14)}
+      <path d="M0 175 Q200 160 400 178 V220 H0Z" fill="#2b62b8"/>
+      <g transform="translate(200 150)"><g><animateTransform attributeName="transform" type="translate" values="0 0;0 -3;0 0" dur="3s" repeatCount="indefinite"/>${ark}</g></g>
+      <circle cx="200" cy="62" r="70" fill="url(#qnGlow)" opacity=".6"/>
+      <text x="200" y="70" text-anchor="middle" font-family="Amiri,'Noto Naskh Arabic',serif" font-size="30" fill="#fff1c1" opacity="0">بِسْمِ ٱللَّهِ مَجْرىٰهَا وَمُرْسَىٰهَا<animate attributeName="opacity" values="0;1" dur="1.5s" fill="freeze"/></text>`, "url(#qnStorm)"),
+
+    mountain: wrap(`<path d="M300 20 l-12 28 h10 l-14 30" stroke="#fff8c4" stroke-width="3" fill="none" opacity="0"><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;.7;.73;.78;1" dur="4s" repeatCount="indefinite"/></path>
+      ${rain(16, "#9fb4e0")}
+      <path d="M240 200 L320 90 L400 200Z" fill="#4a5568"/>
+      <g><animateTransform attributeName="transform" type="translate" values="-260 0;0 0;0 0" keyTimes="0;.6;1" dur="6s" repeatCount="indefinite"/>
+        <path d="M0 200 Q60 80 130 120 Q170 140 200 200Z" fill="#1e4a9a"/></g>
+      <g transform="translate(90 150) scale(.6)"><g><animateTransform attributeName="transform" type="rotate" values="-5;5;-5" dur="3s" repeatCount="indefinite"/>${ark}</g></g>
+      <rect x="0" y="195" width="400" height="25" fill="#163677"/>`, "url(#qnStorm)"),
+
+    calm: wrap(`${stars([[90, 40, 2, 3], [200, 25, 2.5, 2.4], [310, 45, 2, 3.2]])}
+      <path d="M0 150 Q100 140 200 150 T400 150 V220 H0Z" fill="#1e4a9a"><animate attributeName="d" values="M0 150 Q100 140 200 150 T400 150 V220 H0Z;M0 150 Q100 160 200 150 T400 150 V220 H0Z;M0 150 Q100 140 200 150 T400 150 V220 H0Z" dur="5s" repeatCount="indefinite"/></path>
+      <g transform="translate(200 142)"><g><animateTransform attributeName="transform" type="rotate" values="-2;2;-2" dur="5s" repeatCount="indefinite"/>${ark}</g></g>
+      <path d="M0 190 Q200 182 400 192 V220 H0Z" fill="#163677"/>`),
+
+    recede: wrap(`<g fill="#5a6488"><animateTransform attributeName="transform" type="translate" values="0 0;-220 -30" dur="7s" fill="freeze"/><ellipse cx="80" cy="40" rx="90" ry="30"/></g>
+      <g fill="#5a6488"><animateTransform attributeName="transform" type="translate" values="0 0;220 -30" dur="7s" fill="freeze"/><ellipse cx="320" cy="40" rx="90" ry="30"/></g>
+      <circle cx="200" cy="40" r="20" fill="#ffd34d" opacity="0"><animate attributeName="opacity" values="0;1" dur="5s" fill="freeze"/></circle>
+      <path d="M90 200 L200 95 L310 200Z" fill="#6c9c6a"/>
+      <g transform="translate(200 128) scale(.5)">${ark}</g>
+      <rect x="0" y="120" width="400" height="120" fill="#2b62b8" opacity=".9"><animate attributeName="y" values="120;190" dur="7s" fill="freeze"/></rect>`, "url(#qnDay)"),
+
+    lesson: wrap(`${stars([[60, 40, 2, 3], [150, 30, 1.5, 2.4], [260, 40, 2, 3.4], [350, 30, 1.5, 2.6]])}
+      <g transform="translate(200 115)"><g><animateTransform attributeName="transform" type="scale" values="1;1.08;1" dur="2.4s" repeatCount="indefinite"/>
+        <path d="M0 40 C-50 10 -40 -30 -18 -30 C-8 -30 -2 -22 0 -16 C2 -22 8 -30 18 -30 C40 -30 50 10 0 40Z" fill="#e66a6a"/></g></g>
+      <text x="200" y="190" text-anchor="middle" font-family="Fredoka,Nunito,sans-serif" font-weight="700" font-size="22" fill="#f5c04a">Be patient · Trust Allah</text>`),
   };
 
   window.QN_SCENES = SCENES;
