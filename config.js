@@ -1,0 +1,23 @@
+// Qissa Nest settings — fill these in once (see SETUP.md).
+// Everything here is safe to be public: no secret keys go in this file.
+window.QN_CONFIG = {
+  // Supabase → Project Settings → API
+  SUPABASE_URL: "https://YOUR-PROJECT.supabase.co",
+  SUPABASE_ANON_KEY: "YOUR-ANON-PUBLIC-KEY",
+
+  // Paddle → Developer tools → Authentication → Client-side token
+  PADDLE_ENV: "sandbox",            // change to "production" after Paddle approves you
+  PADDLE_CLIENT_TOKEN: "test_xxxxxxxxxxxxxxxxxxxx",
+
+  // Paddle → Catalog → Products → each price's id (pri_...)
+  PLANS: [
+    { id: "yearly",   name: "Yearly",   price: "$29.99/yr", note: "7-day free trial · about 8¢ a night", badge: "Best value", paddlePriceId: "pri_YEARLY" },
+    { id: "monthly",  name: "Monthly",  price: "$4.99/mo",  note: "3-day free trial",                    badge: "",           paddlePriceId: "pri_MONTHLY" },
+    { id: "lifetime", name: "Lifetime", price: "$59.99",    note: "One payment, every story forever",    badge: "",           paddlePriceId: "pri_LIFETIME" }
+  ],
+
+  // Shown for people who want to pay by bank transfer instead of card
+  CONTACT_EMAIL: "hello@yourdomain.com",
+  BRAND: "Qissa Nest",
+  OWNER: "Digital Qalam"
+};
