@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qissa Nest — My stories</title>
+<script src="config.js"></script>
+<script src="stories/stories.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#18214a;--card:#fff8ec;--cardInk:#22204a;--ink:#f3eefc;--mute:#b9b3dd;--gold:#f5c04a;--lav:#9c7bd1;--teal:#3fb6a8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(120% 70% at 50% 0,#2c3a80 0,var(--bg) 60%) fixed,var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;min-height:100vh;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.15;text-wrap:balance;margin:0 0 10px}
+h1{font-size:clamp(28px,7vw,38px)}h2{font-size:clamp(24px,6vw,30px)}h3{font-size:21px}
+button,input{font:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.app{max-width:520px;margin:0 auto;padding:16px 20px 60px}
+.top{display:flex;align-items:center;justify-content:space-between;height:52px}
+.logo{font-family:Fredoka;font-weight:700;font-size:22px}.logo b{color:var(--gold);font-weight:700}
+.link{background:none;border:0;color:var(--mute);text-decoration:underline;font-size:14px;min-height:44px}
+.view{animation:in .4s ease both}@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.sub{color:var(--mute);margin:0 0 18px}
+.card{background:var(--card);color:var(--cardInk);border-radius:22px;padding:20px;box-shadow:0 6px 0 #0000002e}
+.field{display:grid;gap:8px;margin:14px 0}.field label{font-weight:700}
+.field input{min-height:56px;border-radius:16px;border:2px solid transparent;padding:0 18px;background:var(--card);color:var(--cardInk);font-size:17px}
+.cta{display:block;width:100%;min-height:58px;border:0;border-radius:30px;background:var(--gold);color:var(--cardInk);font-family:Fredoka;font-weight:600;font-size:20px;box-shadow:0 5px 0 #b98a1f}
+.cta:disabled{opacity:.45}.cta:active{transform:translateY(3px);box-shadow:0 2px 0 #b98a1f}
+.cta.ghost{background:none;color:var(--ink);border:2px solid #ffffff55;box-shadow:none}
+.note{font-size:14px;color:var(--mute)}.toast{margin-top:14px;padding:14px 16px;border-radius:16px;background:#ffffff14;font-size:15px}
+.banner{font-size:13px;background:#3fb6a833;border:1px solid #3fb6a888;border-radius:12px;padding:8px 12px;margin-bottom:12px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:8px 0 20px}
+.stat{background:#ffffff12;border-radius:18px;padding:14px 16px}.stat b{display:block;font-family:Fredoka;font-size:30px;color:var(--gold);line-height:1.1}.stat span{font-size:14px;color:var(--mute)}
+.nights{display:grid;gap:12px}
+.night{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;width:100%;text-align:left;border:0;border-radius:20px;padding:12px;background:var(--card);color:var(--cardInk)}
+.night[disabled]{opacity:.5;cursor:default}.night .n{width:64px;height:64px;border-radius:16px;background:#232a63;color:var(--gold);display:grid;place-items:center;font-family:Fredoka;font-size:24px;font-weight:700}
+.night h3{margin:0;font-size:19px}.night small{color:#6a6490;font-size:14px}.night .st{color:#d9a21c;font-weight:800;white-space:nowrap}
+.scene{border-radius:22px;overflow:hidden;background:linear-gradient(#1c3f8a,#0c1e4d);margin-bottom:16px}.scene svg{display:block;width:100%;height:auto}
+.page p{font-size:19px;line-height:1.7;margin:0 0 14px}
+.pager{display:flex;gap:10px;align-items:center;margin-top:18px}.pager .cta{flex:1}
+.dots{display:flex;gap:6px;justify-content:center;margin:14px 0}.dots i{width:8px;height:8px;border-radius:50%;background:#ffffff33}.dots i.on{background:var(--gold)}
+.tts{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid #ffffff40;background:none;color:var(--ink);font-weight:700}
+.dua .ar{font-size:34px;line-height:1.8;text-align:center;direction:rtl;font-family:"Amiri","Scheherazade New","Noto Naskh Arabic",serif}
+.opts{display:grid;gap:12px;margin-top:14px}
+.opt{min-height:58px;border-radius:18px;border:3px solid transparent;background:var(--card);color:var(--cardInk);font-weight:700;text-align:left;padding:12px 16px}
+.opt.right{border-color:var(--teal);background:#dff5f1}.opt.wrong{border-color:#e66a6a;background:#fde3e0}
+.stars{font-size:44px;letter-spacing:8px;color:var(--gold);text-align:center;margin:14px 0}
+</style></head><body>
+<main class="app">
+  <div class="top"><div class="logo">Qissa <b>Nest</b></div><button class="link" id="out" hidden>Sign out</button></div>
+  <div id="banner"></div>
+  <section id="v" class="view" aria-live="polite"></section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CFG=window.QN_CONFIG||{},STORIES=window.QN_STORIES||[];
+const DEMO=!CFG.SUPABASE_URL||CFG.SUPABASE_URL.includes('YOUR-PROJECT')||new URLSearchParams(location.search).has('demo');
+const sb=!DEMO&&window.supabase?window.supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_ANON_KEY):null;
+let progress=[];const V=$('#v');
+if(DEMO)$('#banner').innerHTML='<div class="banner">Demo mode: sign-in and payment checks are off until config.js is filled in. Progress is saved on this device only.</div>';
+
+function show(html){V.innerHTML=html;V.style.animation='none';V.offsetHeight;V.style.animation='';window.scrollTo(0,0)}
+
+/* ---------- sign in ---------- */
+function loginView(msg=''){
+ const pre=new URLSearchParams(location.search).get('email')||'';
+ show(`<h1>Welcome back</h1><p class="sub">Enter the email you used when you joined. We'll send a sign-in link, no password needed.</p>
+ <form id="lf"><div class="field"><label for="em">Email</label><input id="em" type="email" autocomplete="email" required value="${esc(pre)}"></div><button class="cta">Email me a sign-in link</button></form>
+ <div id="lm">${msg}</div><p class="note" style="margin-top:18px">New here? <a href="index.html" style="color:var(--gold)">Build your child's plan</a></p>`);
+ $('#lf').onsubmit=async e=>{e.preventDefault();const email=$('#em').value.trim();const b=e.submitter||$('#lf .cta');b.disabled=true;
+  const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname}});
+  b.disabled=false;$('#lm').innerHTML=`<div class="toast">${error?'Could not send the link: '+esc(error.message):'Check your inbox for a link from Qissa Nest. Open it on this phone.'}</div>`}}
+
+function noAccessView(email){
+ show(`<h2>No active plan yet</h2><p class="sub">We couldn't find a plan for <b>${esc(email)}</b>.</p>
+ <div class="card"><p style="margin:0">If you just paid, wait a minute and tap <b>Check again</b>. If you paid by bank transfer, your account opens once the payment is confirmed. Questions: <b>${esc(CFG.CONTACT_EMAIL)}</b></p></div>
+ <div style="display:grid;gap:12px;margin-top:18px"><button class="cta" id="again">Check again</button><a class="cta ghost" style="display:grid;place-items:center;text-decoration:none" href="index.html">Choose a plan</a></div>`);
+ $('#again').onclick=()=>boot()}
+
+/* ---------- progress ---------- */
+async function loadProgress(){
+ if(DEMO){try{progress=JSON.parse(localStorage.getItem('qn_progress')||'[]')}catch(e){progress=[]}return}
+ const {data}=await sb.from('progress').select('night,stars,finished_on');progress=data||[]}
+async function saveProgress(night,stars){
+ const today=new Date();const d=`${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
+ const row={night,stars,finished_on:d};
+ progress=progress.filter(p=>p.night!==night).concat(row);
+ if(DEMO){try{localStorage.setItem('qn_progress',JSON.stringify(progress))}catch(e){}return}
+ await sb.from('progress').upsert(row,{onConflict:'user_id,night'})}
+function streak(){const days=new Set(progress.map(p=>p.finished_on));let n=0;const d=new Date();
+ const key=x=>`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`;
+ if(!days.has(key(d)))d.setDate(d.getDate()-1);
+ while(days.has(key(d))){n++;d.setDate(d.getDate()-1)}return n}
+
+/* ---------- library ---------- */
+function library(){
+ const stars=progress.reduce((a,p)=>a+(p.stars||0),0);
+ const upcoming=['Yunus and the Whale','The Patience of Ayyub','Ibrahim and the Fire','The Wells of Zamzam'];
+ show(`<h1>Tonight's stories</h1><p class="sub">One story, one dua, three little questions.</p>
+ <div class="stats"><div class="stat"><b>${streak()}</b><span>night streak</span></div><div class="stat"><b>${stars}</b><span>stars earned</span></div></div>
+ <div class="nights">${STORIES.map(s=>{const p=progress.find(x=>x.night===s.night);return `<button class="night" data-n="${s.night}"><span class="n">${s.night}</span><span><h3>${esc(s.title)}</h3><small>${s.minutes} min · ages ${esc(s.ages)}</small></span><span class="st">${p?'★'.repeat(p.stars)+'☆'.repeat(3-p.stars):'New'}</span></button>`}).join('')}
+ ${upcoming.map((t,k)=>`<button class="night" disabled><span class="n">${STORIES.length+k+1}</span><span><h3>${esc(t)}</h3><small>Coming soon</small></span><span></span></button>`).join('')}</div>`);
+ V.querySelectorAll('.night[data-n]').forEach(b=>b.onclick=()=>player(STORIES.find(s=>s.night===+b.dataset.n)))}
+
+/* ---------- player ---------- */
+const ARK=`<svg viewBox="0 0 400 190" aria-hidden="true"><circle cx="330" cy="48" r="22" fill="#fff1c1"/><circle cx="340" cy="42" r="19" fill="#1c3f8a"/>
+<g fill="#fff3c4"><circle cx="60" cy="40" r="2.5"/><circle cx="140" cy="25" r="2"/><circle cx="250" cy="60" r="2"/><circle cx="380" cy="100" r="2"/></g>
+<path d="M0 120 Q100 100 200 120 T400 120 V190 H0Z" fill="#163677"/><path d="M120 100 h160 l-28 28 h-104Z" fill="#b5834f"/><path d="M200 100 V40 l46 50Z" fill="#fff8ec"/><path d="M200 40 V100" stroke="#8c6236" stroke-width="5"/>
+<path d="M0 150 Q100 132 200 150 T400 150 V190 H0Z" fill="#0f2a62"/></svg>`;
+let voice=null;function pickVoice(){const vs=speechSynthesis.getVoices().filter(v=>v.lang.startsWith('en'));
+ voice=vs.find(v=>/female|samantha|karen|serena|moira|tessa|google uk english female|libby|sonia/i.test(v.name))||vs[0]||null}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function speak(text,btn){if(!('speechSynthesis' in window))return;
+ if(speechSynthesis.speaking){speechSynthesis.cancel();btn.textContent='▶ Read aloud';return}
+ const u=new SpeechSynthesisUtterance(text);if(voice)u.voice=voice;u.rate=.9;u.pitch=1.05;
+ u.onend=()=>btn.textContent='▶ Read aloud';speechSynthesis.speak(u);btn.textContent='■ Stop'}
+
+function player(s){let k=0;
+ const page=()=>{const p=s.parts[k];
+  show(`<button class="link" id="lib">← All stories</button><div class="scene">${ARK}</div>
+  <p class="note" style="margin:0 0 4px">Night ${s.night} · ${esc(s.title)}</p>${p.title?`<h2>${esc(p.title)}</h2>`:`<h2>${esc(s.title)}</h2>`}
+  <div class="page">${p.text.map(t=>`<p>${esc(t)}</p>`).join('')}</div>
+  <button class="tts" id="tts">▶ Read aloud</button>
+  <div class="dots">${s.parts.map((_,j)=>`<i class="${j===k?'on':''}"></i>`).join('')}</div>
+  <div class="pager">${k>0?'<button class="cta ghost" id="prev" style="flex:.5">Back</button>':''}<button class="cta" id="nx">${k<s.parts.length-1?'Next':'Learn the dua'}</button></div>`);
+  $('#lib').onclick=()=>{speechSynthesis?.cancel();library()};
+  $('#tts').onclick=e=>speak(p.text.join(' '),e.currentTarget);
+  if($('#prev'))$('#prev').onclick=()=>{speechSynthesis?.cancel();k--;page()};
+  $('#nx').onclick=()=>{speechSynthesis?.cancel();if(k<s.parts.length-1){k++;page()}else dua(s)}};
+ page()}
+
+function dua(s){const d=s.dua;
+ show(`<p class="note" style="margin:0 0 4px">Dua of the night</p><h2>Say it with me</h2>
+ <div class="card dua"><div class="ar">${esc(d.arabic)}</div><p style="text-align:center;font-weight:800;font-size:20px;margin:6px 0">${esc(d.say)}</p><p style="text-align:center;margin:0">${esc(d.meaning)}</p></div>
+ <p class="note" style="margin-top:14px">${esc(d.when)} (${esc(d.ref)})</p>
+ <button class="tts" id="tts">▶ Hear it</button>
+ <div class="pager"><button class="cta" id="nx">Quiz time</button></div>`);
+ $('#tts').onclick=e=>speak(d.say+'. '+d.meaning,e.currentTarget);$('#nx').onclick=()=>{speechSynthesis?.cancel();quiz(s)}}
+
+function quiz(s){let k=0,score=0;
+ const ask=()=>{const q=s.quiz[k];
+  show(`<p class="note" style="margin:0 0 4px">Question ${k+1} of ${s.quiz.length}</p><h2>${esc(q.q)}</h2>
+  <div class="opts">${q.options.map((o,j)=>`<button class="opt" data-j="${j}">${esc(o)}</button>`).join('')}</div><div id="fb"></div>`);
+  V.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;
+   V.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+   if(j===q.answer){score++;b.classList.add('right');$('#fb').innerHTML=`<div class="toast">${esc(q.yes)}</div>`}
+   else{b.classList.add('wrong');V.querySelector(`.opt[data-j="${q.answer}"]`).classList.add('right');$('#fb').innerHTML=`<div class="toast">Good try! The answer is "${esc(q.options[q.answer])}".</div>`}
+   $('#fb').insertAdjacentHTML('beforeend',`<div class="pager"><button class="cta" id="nx">${k<s.quiz.length-1?'Next question':'See my stars'}</button></div>`);
+   $('#nx').onclick=async()=>{if(k<s.quiz.length-1){k++;ask()}else{await saveProgress(s.night,score);finish(s,score)}}})};
+ ask()}
+
+function finish(s,score){
+ show(`<div class="scene">${ARK}</div><h1 style="text-align:center">Mashallah!</h1><div class="stars">${'★'.repeat(score)}${'☆'.repeat(3-score)}</div>
+ <p class="sub" style="text-align:center">Night ${s.night} done. Your streak is <b style="color:var(--gold)">${streak()} ${streak()===1?'night':'nights'}</b>.</p>
+ <div class="card"><p style="margin:0"><b>Tonight's lesson:</b> ${esc(s.lesson)}</p></div>
+ <div class="pager"><button class="cta" id="nx">Back to stories</button></div><p class="note" style="text-align:center">Goodnight. Fi amanillah.</p>`);
+ $('#nx').onclick=library}
+
+/* ---------- start ---------- */
+async function boot(){
+ if(DEMO){await loadProgress();library();return}
+ if(!sb){show('<p>Could not load. Check your connection and refresh.</p>');return}
+ const {data:{session}}=await sb.auth.getSession();
+ if(!session){loginView();return}
+ $('#out').hidden=false;
+ const {data:ok,error}=await sb.rpc('has_access');
+ if(error||!ok){noAccessView(session.user.email);return}
+ await loadProgress();library()}
+$('#out').onclick=async()=>{await sb?.auth.signOut();location.href='app.html'};
+sb?.auth.onAuthStateChange((ev)=>{if(ev==='SIGNED_IN'&&!V.querySelector('.night'))boot()});
+boot();
+}
+</script>
+</body></html>
