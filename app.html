@@ -113,7 +113,7 @@ const ARK=`<svg viewBox="0 0 400 190" aria-hidden="true"><circle cx="330" cy="48
 <path d="M0 120 Q100 100 200 120 T400 120 V190 H0Z" fill="#163677"/><path d="M120 100 h160 l-28 28 h-104Z" fill="#b5834f"/><path d="M200 100 V40 l46 50Z" fill="#fff8ec"/><path d="M200 40 V100" stroke="#8c6236" stroke-width="5"/>
 <path d="M0 150 Q100 132 200 150 T400 150 V190 H0Z" fill="#0f2a62"/></svg>`;
 let voice=null;function pickVoice(){const vs=speechSynthesis.getVoices().filter(v=>v.lang.startsWith('en'));
- voice=vs.find(v=>/female|samantha|karen|serena|moira|tessa|google uk english female|libby|sonia/i.test(v.name))||vs[0]||null}
+ const rank=v=>(/natural|neural|online|premium|enhanced/i.test(v.name)?4:0)+(/female|samantha|serena|libby|sonia|aria|jenny|google uk english female/i.test(v.name)?2:0)+(/en-GB|en-IN/i.test(v.lang)?1:0);voice=vs.sort((x,y)=>rank(y)-rank(x))[0]||null}
 if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
 function speak(text,btn){if(!('speechSynthesis' in window))return;
  if(speechSynthesis.speaking){speechSynthesis.cancel();btn.textContent='▶ Read aloud';return}
@@ -123,7 +123,7 @@ function speak(text,btn){if(!('speechSynthesis' in window))return;
 function player(s){
  const beats=[];s.parts.forEach(p=>p.text.forEach((t,j)=>beats.push({t,title:p.title||s.title,scene:(p.scenes&&p.scenes[j])||p.scene})));
  const SC=window.QN_SCENES||{};let k=0,auto=false;
- const stopVoice=()=>{try{speechSynthesis.cancel()}catch(e){}};
+ const stopVoice=()=>{try{speechSynthesis.cancel()}catch(e){}try{au&&au.pause()}catch(e){}};
  const render=()=>{const b=beats[k];
   show(`<button class="link" id="lib">← All stories</button>
   <div class="scene" id="scn">${SC[b.scene]||ARK}</div>
@@ -137,13 +137,25 @@ function player(s){
   if($('#prev'))$('#prev').onclick=()=>{auto=false;stopVoice();k--;render()};
   $('#nx').onclick=()=>{auto=false;stopVoice();next()};
   $('#play').onclick=()=>{auto=!auto;if(auto)read();else{stopVoice();render()}};
-  if(auto)read()};
+  if(auto&&!s.audio)read()};
  const next=()=>{if(k<beats.length-1){k++;render()}else{auto=false;stopVoice();dua(s)}};
  const read=()=>{const btn=$('#play');if(btn)btn.textContent='❚❚ Pause';
+  if(s.audio){playAudio();return}
   if(!('speechSynthesis' in window)){setTimeout(()=>auto&&next(),Math.max(4000,beats[k].t.length*60));return}
-  stopVoice();const u=new SpeechSynthesisUtterance(beats[k].t);if(voice)u.voice=voice;u.rate=.88;u.pitch=1.05;
+  stopVoice();const u=new SpeechSynthesisUtterance(beats[k].t);if(voice)u.voice=voice;u.rate=.92;u.pitch=1;
   const my=k;u.onend=()=>{if(auto&&k===my)setTimeout(()=>auto&&k===my&&next(),700)};
   speechSynthesis.speak(u)};
+ // One narration file for the whole story. Each beat starts at s.beatTimes[k] seconds,
+ // or, if those aren't set, at a point proportional to how much text comes before it.
+ let au=null;const starts=()=>{if(s.beatTimes&&s.beatTimes.length===beats.length)return s.beatTimes;
+  const tot=beats.reduce((n,b)=>n+b.t.length,0),d=au.duration||0;let acc=0;return beats.map(b=>{const t=acc/tot*d;acc+=b.t.length;return t})};
+ const playAudio=()=>{if(!au){au=new Audio(s.audio);au.preload='auto';
+   au.addEventListener('error',()=>{s.audio=null;au=null;if(auto)read()},{once:true});
+   au.addEventListener('timeupdate',()=>{if(!auto||!au.duration)return;const st=starts();let j=0;while(j<st.length-1&&au.currentTime>=st[j+1])j++;if(j!==k){k=j;render()}});
+   au.addEventListener('ended',()=>{auto=false;dua(s)})}
+  const go=()=>{const st=starts();if(Math.abs(au.currentTime-st[k])>1.5)au.currentTime=st[k];au.play().catch(()=>{auto=false;const b=$('#play');if(b)b.textContent='▶ Play story'})};
+  if(au.readyState>=1)go();else au.addEventListener('loadedmetadata',go,{once:true})};
+ const pauseAudio=()=>{if(au)au.pause()};
  render()}
 
 function dua(s){const d=s.dua;
