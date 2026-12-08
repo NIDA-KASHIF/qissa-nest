@@ -7,13 +7,13 @@ window.QN_CONFIG = {
 
   // Paddle → Developer tools → Authentication → Client-side token
   PADDLE_ENV: "sandbox",            // change to "production" after Paddle approves you
-  PADDLE_CLIENT_TOKEN: "test_xxxxxxxxxxxxxxxxxxxx",
+  PADDLE_CLIENT_TOKEN: "test_8ca990065c064b33685e0439227",
 
   // Paddle → Catalog → Products → each price's id (pri_...)
   PLANS: [
-    { id: "yearly",   name: "Yearly",   price: "$29.99/yr", note: "7-day free trial · about 8¢ a night", badge: "Best value", paddlePriceId: "pri_YEARLY" },
-    { id: "monthly",  name: "Monthly",  price: "$4.99/mo",  note: "3-day free trial",                    badge: "",           paddlePriceId: "pri_MONTHLY" },
-    { id: "lifetime", name: "Lifetime", price: "$59.99",    note: "One payment, every story forever",    badge: "",           paddlePriceId: "pri_LIFETIME" }
+    { id: "yearly",   name: "Yearly",   price: "$29.99/yr", note: "7-day free trial · about 8¢ a night", badge: "Best value", paddlePriceId: "pri_01m99wpd0g0p7skwwj4cyp3mwy" },
+    { id: "monthly",  name: "Monthly",  price: "$4.99/mo",  note: "3-day free trial",                    badge: "",           paddlePriceId: "pri_01m99wkns9p02t13q5jfvjczy6" },
+    { id: "lifetime", name: "Lifetime", price: "$59.99",    note: "One payment, every story forever",    badge: "",           paddlePriceId: "pri_01m99wrrbhe3nz9rbpy1ycb84p" }
   ],
 
   // Shown for people who want to pay by bank transfer instead of card

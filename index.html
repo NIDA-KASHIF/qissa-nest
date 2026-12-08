@@ -138,7 +138,7 @@ try{if(window.Paddle&&CFG.PADDLE_CLIENT_TOKEN&&!CFG.PADDLE_CLIENT_TOKEN.includes
  if(CFG.PADDLE_ENV==='sandbox')Paddle.Environment.set('sandbox');
  Paddle.Initialize({token:CFG.PADDLE_CLIENT_TOKEN,eventCallback:e=>{if(e.name==='checkout.completed'){S.paid=true;try{Paddle.Checkout.close()}catch(_){}i=steps.findIndex(x=>x.id==='done');draw()}}});paddleReady=true}}catch(e){}
 function checkout(){const p=PL.find(x=>x.id===S.plan);const msg=$('#msg');
- if(!paddleReady||!p||p.paddlePriceId.includes('pri_YEARLY')||p.paddlePriceId.includes('pri_MONTHLY')||p.paddlePriceId.includes('pri_LIFETIME')){msg.innerHTML=`<div class="toast">Card checkout isn't set up yet (fill in config.js). Email ${esc(CFG.CONTACT_EMAIL)} to join by bank transfer.</div>`;return}
+ if(!paddleReady||!p||!/^pri_01/.test(p.paddlePriceId)){msg.innerHTML=`<div class="toast">Card checkout isn't set up yet (fill in config.js). Email ${esc(CFG.CONTACT_EMAIL)} to join by bank transfer.</div>`;return}
  Paddle.Checkout.open({items:[{priceId:p.paddlePriceId,quantity:1}],customer:{email:S.email},
   customData:{email:(S.email||'').toLowerCase(),child_name:S.name||'',child_age:S.age||'',answers:{topics:S.topics||[],matter:S.matter||'',pace:S.pace||'',who:S.who||'',routine:S.routine||''}},
   settings:{displayMode:'overlay',theme:'light',locale:'en'}})}
