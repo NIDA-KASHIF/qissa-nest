@@ -206,5 +206,6 @@
       <text x="200" y="190" text-anchor="middle" font-family="Fredoka,Nunito,sans-serif" font-weight="700" font-size="22" fill="#f5c04a">Be patient · Trust Allah</text>`),
   };
 
+  window.QN_SCENE_KIT = { wrap, stars, moon, rain, walker, animals, ark, twinkle };
   window.QN_SCENES = SCENES;
 })();

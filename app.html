@@ -4,7 +4,9 @@
 <title>Qissa Nest — My stories</title>
 <script src="config.js"></script>
 <script src="stories/stories.js"></script>
+<script src="stories/stories2.js"></script>
 <script src="stories/scenes.js"></script>
+<script src="stories/scenes2.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -62,7 +64,7 @@ const CFG=window.QN_CONFIG||{},STORIES=window.QN_STORIES||[];
 const DEMO=!CFG.SUPABASE_URL||CFG.SUPABASE_URL.includes('YOUR-PROJECT')||new URLSearchParams(location.search).has('demo');
 const sb=!DEMO&&window.supabase?window.supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_ANON_KEY):null;
 let progress=[];const V=$('#v');
-if(DEMO)$('#banner').innerHTML='<div class="banner">Demo mode: sign-in and payment checks are off until config.js is filled in. Progress is saved on this device only.</div>';
+if(DEMO)$('#banner').innerHTML='<div class="banner">Demo link: sign-in is skipped here and progress is saved on this device only. Members use app.html without ?demo=1.</div>';
 
 function show(html){V.innerHTML=html;if(matchMedia('(prefers-reduced-motion: reduce)').matches)V.querySelectorAll('svg').forEach(x=>x.pauseAnimations&&x.pauseAnimations());V.style.animation='none';V.offsetHeight;V.style.animation='';window.scrollTo(0,0)}
 
@@ -100,7 +102,7 @@ function streak(){const days=new Set(progress.map(p=>p.finished_on));let n=0;con
 /* ---------- library ---------- */
 function library(){
  const stars=progress.reduce((a,p)=>a+(p.stars||0),0);
- const upcoming=['Yunus and the Whale','The Patience of Ayyub','Ibrahim and the Fire','The Wells of Zamzam'];
+ const upcoming=['Sulaiman and the Ants','Salih and the She-Camel','The Sleepers of the Cave'];
  show(`<h1>Tonight's stories</h1><p class="sub">One story, one dua, three little questions.</p>
  <div class="stats"><div class="stat"><b>${streak()}</b><span>night streak</span></div><div class="stat"><b>${stars}</b><span>stars earned</span></div></div>
  <div class="nights">${STORIES.map(s=>{const p=progress.find(x=>x.night===s.night);return `<button class="night" data-n="${s.night}"><span class="n">${s.night}</span><span><h3>${esc(s.title)}</h3><small>${s.minutes} min · ages ${esc(s.ages)}</small></span><span class="st">${p?'★'.repeat(p.stars)+'☆'.repeat(3-p.stars):'New'}</span></button>`}).join('')}
@@ -159,7 +161,7 @@ function player(s){
  render()}
 
 function dua(s){const d=s.dua;
- show(`<div class="scene">${(window.QN_SCENES||{}).aboard||ARK}</div><p class="note" style="margin:0 0 4px">Dua of the night</p><h2>Say it with me</h2>
+ show(`<div class="scene">${(window.QN_SCENES||{})[s.duaScene||'aboard']||ARK}</div><p class="note" style="margin:0 0 4px">Dua of the night</p><h2>Say it with me</h2>
  <div class="card dua"><div class="ar">${esc(d.arabic)}</div><p style="text-align:center;font-weight:800;font-size:20px;margin:6px 0">${esc(d.say)}</p><p style="text-align:center;margin:0">${esc(d.meaning)}</p></div>
  <p class="note" style="margin-top:14px">${esc(d.when)} (${esc(d.ref)})</p>
  <button class="tts" id="tts">▶ Hear it</button>
@@ -179,7 +181,7 @@ function quiz(s){let k=0,score=0;
  ask()}
 
 function finish(s,score){
- show(`<div class="scene">${(window.QN_SCENES||{}).morning||ARK}</div><h1 style="text-align:center">Mashallah!</h1><div class="stars">${'★'.repeat(score)}${'☆'.repeat(3-score)}</div>
+ show(`<div class="scene">${(window.QN_SCENES||{})[s.endScene||'morning']||ARK}</div><h1 style="text-align:center">Mashallah!</h1><div class="stars">${'★'.repeat(score)}${'☆'.repeat(3-score)}</div>
  <p class="sub" style="text-align:center">Night ${s.night} done. Your streak is <b style="color:var(--gold)">${streak()} ${streak()===1?'night':'nights'}</b>.</p>
  <div class="card"><p style="margin:0"><b>Tonight's lesson:</b> ${esc(s.lesson)}</p></div>
  <div class="pager"><button class="cta" id="nx">Back to stories</button></div><p class="note" style="text-align:center">Goodnight. Fi amanillah.</p>`);
