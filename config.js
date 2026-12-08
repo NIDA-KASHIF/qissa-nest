@@ -2,8 +2,8 @@
 // Everything here is safe to be public: no secret keys go in this file.
 window.QN_CONFIG = {
   // Supabase → Project Settings → API
-  SUPABASE_URL: "https://YOUR-PROJECT.supabase.co",
-  SUPABASE_ANON_KEY: "YOUR-ANON-PUBLIC-KEY",
+  SUPABASE_URL: "https://gctthqbunvnquokzimwt.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_Sh4rVJ04AWMdhQIz1hP4zQ_8GUM8-06",
 
   // Paddle → Developer tools → Authentication → Client-side token
   PADDLE_ENV: "sandbox",            // change to "production" after Paddle approves you
