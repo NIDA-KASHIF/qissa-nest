@@ -17,7 +17,7 @@ window.QN_CONFIG = {
   ],
 
   // Shown for people who want to pay by bank transfer instead of card
-  CONTACT_EMAIL: "nida.kashif.ali.siddiqui@gmail.com",
+  CONTACT_EMAIL: "nidakashif.freelancer@gmail.com",
   BRAND: "Qissa Nest",
   OWNER: "Digital Qalam"
 };
