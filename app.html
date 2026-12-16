@@ -7,8 +7,12 @@
 <script src="stories/stories2.js"></script>
 <script src="stories/scenes.js"></script>
 <script src="stories/scenes2.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="assets/fonts.css" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#18214a">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Qissa Nest">
 <style>
 :root{color-scheme:dark;--bg:#18214a;--card:#fff8ec;--cardInk:#22204a;--ink:#f3eefc;--mute:#b9b3dd;--gold:#f5c04a;--lav:#9c7bd1;--teal:#3fb6a8}
 *{box-sizing:border-box;min-width:0}
@@ -48,14 +52,23 @@ button,input{font:inherit}button{cursor:pointer}:focus-visible{outline:3px solid
 .opts{display:grid;gap:12px;margin-top:14px}
 .opt{min-height:58px;border-radius:18px;border:3px solid transparent;background:var(--card);color:var(--cardInk);font-weight:700;text-align:left;padding:12px 16px}
 .opt.right{border-color:var(--teal);background:#dff5f1}.opt.wrong{border-color:#e66a6a;background:#fde3e0}
+.install{display:flex;align-items:center;gap:14px;margin-top:22px;padding:14px 16px;border-radius:20px;background:#ffffff14}.install[hidden]{display:none}
+.install img{width:48px;height:48px;border-radius:12px;flex:none}.install p{margin:0;flex:1;font-size:15px;line-height:1.35}.install b{display:block;font-size:17px}
+.install button,.sheet button{min-height:46px;padding:0 20px;border:0;border-radius:24px;background:var(--gold);color:var(--cardInk);font-family:Fredoka;font-weight:600}
+.sheet{max-width:min(420px,calc(100% - 32px));padding:24px;border:0;border-radius:22px;background:var(--card);color:var(--cardInk)}.sheet::backdrop{background:#0009}.sheet p{margin:0 0 14px}.sheet button{width:100%}
 .stars{font-size:44px;letter-spacing:8px;color:var(--gold);text-align:center;margin:14px 0}
 </style></head><body>
 <main class="app">
   <div class="top"><div class="logo">Qissa <b>Nest</b></div><button class="link" id="out" hidden>Sign out</button></div>
   <div id="banner"></div>
   <section id="v" class="view" aria-live="polite"></section>
+  <div id="install" class="install" hidden><img src="icons/icon-192.png" alt=""><p><b>Get the app</b>Add it to your Home Screen</p><button id="installGo" type="button">Install</button></div>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script>
+<dialog id="installHelp" class="sheet" aria-labelledby="ihT"><h2 id="ihT">Install Qissa Nest</h2>
+<p><b>Android:</b> in Chrome, open the ⋮ menu and tap Add to Home screen or Install app.</p>
+<p><b>iPhone or iPad:</b> in Safari, tap Share, then Add to Home Screen.</p>
+<p>If you opened this inside WhatsApp or Instagram, open it in your browser first.</p><button id="installOk" type="button">Got it</button></dialog>
+<script src="assets/supabase.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -66,17 +79,30 @@ const sb=!DEMO&&window.supabase?window.supabase.createClient(CFG.SUPABASE_URL,CF
 let progress=[];const V=$('#v');
 if(DEMO)$('#banner').innerHTML='<div class="banner">Demo link: sign-in is skipped here and progress is saved on this device only. Members use app.html without ?demo=1.</div>';
 
-function show(html){V.innerHTML=html;if(matchMedia('(prefers-reduced-motion: reduce)').matches)V.querySelectorAll('svg').forEach(x=>x.pauseAnimations&&x.pauseAnimations());V.style.animation='none';V.offsetHeight;V.style.animation='';window.scrollTo(0,0)}
+const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},write=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+// A plan that was checked in the last 7 days opens the stories without internet
+const member=()=>{const m=read('qn_member',null);return m&&Date.now()-m.at<7*864e5?m:null};
+let offline=false;
+const offerInstall=()=>{const b=$('#install');if(b)b.hidden=false};
+
+function show(html){const ib=$('#install');if(ib)ib.hidden=true;V.innerHTML=html;if(matchMedia('(prefers-reduced-motion: reduce)').matches)V.querySelectorAll('svg').forEach(x=>x.pauseAnimations&&x.pauseAnimations());V.style.animation='none';V.offsetHeight;V.style.animation='';window.scrollTo(0,0)}
 
 /* ---------- sign in ---------- */
 function loginView(msg=''){
  const pre=new URLSearchParams(location.search).get('email')||'';
- show(`<h1>Welcome back</h1><p class="sub">Enter the email you used when you joined. We'll send a sign-in link, no password needed.</p>
- <form id="lf"><div class="field"><label for="em">Email</label><input id="em" type="email" autocomplete="email" required value="${esc(pre)}"></div><button class="cta">Email me a sign-in link</button></form>
+ show(`<h1>Welcome back</h1><p class="sub">Enter the email you used when you joined. We'll email you a sign-in ${CFG.EMAIL_CODE?'code':'link'}, no password needed.</p>
+ <form id="lf"><div class="field"><label for="em">Email</label><input id="em" type="email" autocomplete="email" required value="${esc(pre)}"></div><button class="cta">Email me a sign-in ${CFG.EMAIL_CODE?'code':'link'}</button></form>
  <div id="lm">${msg}</div><p class="note" style="margin-top:18px">New here? <a href="index.html" style="color:var(--gold)">Build your child's plan</a></p>`);
+ offerInstall();
  $('#lf').onsubmit=async e=>{e.preventDefault();const email=$('#em').value.trim();const b=e.submitter||$('#lf .cta');b.disabled=true;
   const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname}});
-  b.disabled=false;$('#lm').innerHTML=`<div class="toast">${error?'Could not send the link: '+esc(error.message):'Check your inbox for a link from Qissa Nest. Open it on this phone.'}</div>`}}
+  b.disabled=false;$('#lm').innerHTML=`<div class="toast">${error?'Could not send the link: '+esc(error.message):'Check your inbox for an email from Qissa Nest. '+(CFG.EMAIL_CODE?'Type the code from it here:':'Open its link on this phone.')}</div>`;
+  if(error||!CFG.EMAIL_CODE)return;
+  $('#lm').insertAdjacentHTML('beforeend',`<form id="cf"><div class="field"><label for="code">Code from the email</label><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" required></div><button class="cta">Sign in</button><div id="cm" role="status"></div></form>`);
+  $('#code').focus();
+  $('#cf').onsubmit=async e=>{e.preventDefault();const c=$('#cf .cta');c.disabled=true;
+   const {error}=await sb.auth.verifyOtp({email,token:$('#code').value.replace(/\s/g,''),type:'email'});
+   if(error){c.disabled=false;$('#cm').innerHTML='<div class="toast">That code did not work. Check it, or ask for a new one.</div>'}else boot()}}}
 
 function noAccessView(email){
  show(`<h2>No active plan yet</h2><p class="sub">We couldn't find a plan for <b>${esc(email)}</b>.</p>
@@ -87,13 +113,22 @@ function noAccessView(email){
 /* ---------- progress ---------- */
 async function loadProgress(){
  if(DEMO){try{progress=JSON.parse(localStorage.getItem('qn_progress')||'[]')}catch(e){progress=[]}return}
- const {data}=await sb.from('progress').select('night,stars,finished_on');progress=data||[]}
+ const local=read('qn_saved',[]);
+ if(offline){progress=local;return}
+ await sendPending();
+ const {data,error}=await sb.from('progress').select('night,stars,finished_on');
+ const wait=read('qn_pending',[]);
+ progress=error?local:(data||[]).filter(p=>!wait.some(w=>w.night===p.night)).concat(wait);write('qn_saved',progress)}
+// Nights finished without internet wait here, then go to the account
+async function sendPending(){const wait=read('qn_pending',[]);if(!wait.length)return;
+ const {error}=await sb.from('progress').upsert(wait,{onConflict:'user_id,night'});if(!error)write('qn_pending',null)}
 async function saveProgress(night,stars){
  const today=new Date();const d=`${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
  const row={night,stars,finished_on:d};
  progress=progress.filter(p=>p.night!==night).concat(row);
  if(DEMO){try{localStorage.setItem('qn_progress',JSON.stringify(progress))}catch(e){}return}
- await sb.from('progress').upsert(row,{onConflict:'user_id,night'})}
+ write('qn_saved',progress);write('qn_pending',read('qn_pending',[]).filter(p=>p.night!==night).concat(row));
+ if(navigator.onLine)sendPending().catch(()=>{})}
 function streak(){const days=new Set(progress.map(p=>p.finished_on));let n=0;const d=new Date();
  const key=x=>`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`;
  if(!days.has(key(d)))d.setDate(d.getDate()-1);
@@ -107,6 +142,7 @@ function library(){
  <div class="stats"><div class="stat"><b>${streak()}</b><span>night streak</span></div><div class="stat"><b>${stars}</b><span>stars earned</span></div></div>
  <div class="nights">${STORIES.map(s=>{const p=progress.find(x=>x.night===s.night);return `<button class="night" data-n="${s.night}"><span class="n">${s.night}</span><span><h3>${esc(s.title)}</h3><small>${s.minutes} min · ages ${esc(s.ages)}</small></span><span class="st">${p?'★'.repeat(p.stars)+'☆'.repeat(3-p.stars):'New'}</span></button>`}).join('')}
  ${upcoming.map((t,k)=>`<button class="night" disabled><span class="n">${STORIES.length+k+1}</span><span><h3>${esc(t)}</h3><small>Coming soon</small></span><span></span></button>`).join('')}</div>`);
+ offerInstall();
  V.querySelectorAll('.night[data-n]').forEach(b=>b.onclick=()=>player(STORIES.find(s=>s.night===+b.dataset.n)))}
 
 /* ---------- player ---------- */
@@ -122,9 +158,15 @@ function speak(text,btn){if(!('speechSynthesis' in window))return;
  const u=new SpeechSynthesisUtterance(text);if(voice)u.voice=voice;u.rate=.9;u.pitch=1.05;
  u.onend=()=>btn.textContent='▶ Read aloud';speechSynthesis.speak(u);btn.textContent='■ Stop'}
 
+// Keeps the screen on while a story plays by itself
+let lock=null,wantAwake=false;async function awake(on){wantAwake=on;
+ try{if(on&&!lock&&navigator.wakeLock&&!document.hidden){lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>lock=null);if(!wantAwake)lock.release()}else if(!on&&lock)lock.release()}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&wantAwake)awake(true)});
+
 function player(s){
  const beats=[];s.parts.forEach(p=>p.text.forEach((t,j)=>beats.push({t,title:p.title||s.title,scene:(p.scenes&&p.scenes[j])||p.scene})));
  const SC=window.QN_SCENES||{};let k=0,auto=false;
+ awake(false);
  const stopVoice=()=>{try{speechSynthesis.cancel()}catch(e){}try{au&&au.pause()}catch(e){}};
  const render=()=>{const b=beats[k];
   show(`<button class="link" id="lib">← All stories</button>
@@ -135,10 +177,10 @@ function player(s){
   <div class="pager">${k>0?'<button class="cta ghost" id="prev" style="flex:.45" aria-label="Back">◀</button>':''}
    <button class="cta" id="play" style="flex:1">${auto?'❚❚ Pause':'▶ Play story'}</button>
    <button class="cta ghost" id="nx" style="flex:.45" aria-label="Next">▶▶</button></div>`);
-  $('#lib').onclick=()=>{auto=false;stopVoice();library()};
+  $('#lib').onclick=()=>{auto=false;awake(false);stopVoice();library()};
   if($('#prev'))$('#prev').onclick=()=>{auto=false;stopVoice();k--;render()};
   $('#nx').onclick=()=>{auto=false;stopVoice();next()};
-  $('#play').onclick=()=>{auto=!auto;if(auto)read();else{stopVoice();render()}};
+  $('#play').onclick=()=>{auto=!auto;awake(auto);if(auto)read();else{stopVoice();render()}};
   if(auto&&!s.audio)read()};
  const next=()=>{if(k<beats.length-1){k++;render()}else{auto=false;stopVoice();dua(s)}};
  const read=()=>{const btn=$('#play');if(btn)btn.textContent='❚❚ Pause';
@@ -160,7 +202,7 @@ function player(s){
  const pauseAudio=()=>{if(au)au.pause()};
  render()}
 
-function dua(s){const d=s.dua;
+function dua(s){const d=s.dua;awake(false);
  show(`<div class="scene">${(window.QN_SCENES||{})[s.duaScene||'aboard']||ARK}</div><p class="note" style="margin:0 0 4px">Dua of the night</p><h2>Say it with me</h2>
  <div class="card dua"><div class="ar">${esc(d.arabic)}</div><p style="text-align:center;font-weight:800;font-size:20px;margin:6px 0">${esc(d.say)}</p><p style="text-align:center;margin:0">${esc(d.meaning)}</p></div>
  <p class="note" style="margin-top:14px">${esc(d.when)} (${esc(d.ref)})</p>
@@ -191,15 +233,23 @@ function finish(s,score){
 async function boot(){
  if(DEMO){await loadProgress();library();return}
  if(!sb){show('<p>Could not load. Check your connection and refresh.</p>');return}
+ const withoutNet=async()=>{offline=true;$('#out').hidden=true;$('#banner').innerHTML='<div class="banner">You are offline. Stories still work, and stars are sent to your account later.</div>';await loadProgress();library()};
+ const noNet=()=>{show('<h2>No internet</h2><p class="sub">Connect once so we can check your plan. After that, stories also open offline.</p><button class="cta" id="again">Try again</button>');$('#again').onclick=()=>boot()};
+ if(!navigator.onLine)return member()?withoutNet():noNet();
  const {data:{session}}=await sb.auth.getSession();
  if(!session){loginView();return}
- $('#out').hidden=false;
  const {data:ok,error}=await sb.rpc('has_access');
- if(error||!ok){noAccessView(session.user.email);return}
+ if(error)return member()?.id===session.user.id?withoutNet():noNet();
+ const last=read('qn_owner',null);if(last&&last!==session.user.id){write('qn_saved',null);write('qn_pending',null)}
+ write('qn_owner',session.user.id);offline=false;$('#banner').innerHTML='';$('#out').hidden=false;
+ if(!ok){write('qn_member',null);noAccessView(session.user.email);return}
+ write('qn_member',{id:session.user.id,at:Date.now()});
  await loadProgress();library()}
-$('#out').onclick=async()=>{await sb?.auth.signOut();location.href='app.html'};
-sb?.auth.onAuthStateChange((ev)=>{if(ev==='SIGNED_IN'&&!V.querySelector('.night'))boot()});
+$('#out').onclick=async()=>{for(const k of ['qn_member','qn_saved','qn_pending','qn_owner'])write(k,null);await sb?.auth.signOut();location.href='app.html'};
+sb?.auth.onAuthStateChange((ev)=>{if(ev==='SIGNED_IN'&&$('#lf'))setTimeout(boot)});
+addEventListener('online',()=>{if(DEMO)return;if(V.querySelector('.night')||$('#again'))boot();else sendPending().catch(()=>{})});
 boot();
 }
 </script>
+<script src="assets/install.js"></script>
 </body></html>

@@ -80,3 +80,16 @@ For lifetime use `'lifetime'` and `null` for the date. They sign in at `app.html
 ## 6. Adding stories
 
 Copy the Night 1 object in `stories/stories.js`, change `night`, `title`, `parts`, `dua` and `quiz`, commit. It appears in everyone's library at once.
+
+
+## 7. The installable app, and sign-in on iPhone
+
+The site installs from the browser (`manifest.webmanifest`, `sw.js`, `assets/install.js`) and opens offline. A member's plan is checked again at least every 7 days.
+
+On an iPhone, the sign-in link in the email opens Safari, and Safari does not share its sign-in with the installed app. A code typed into the app solves this:
+
+1. Supabase → Authentication → Emails → **Magic Link** template.
+2. Add this line to the email: `<p>Your code: <strong>{{ .Token }}</strong></p>` and save. Do the same in the **Confirm signup** template, which new members get.
+3. In `config.js`, change `EMAIL_CODE: false` to `EMAIL_CODE: true`.
+
+After replacing a narration file under the same name, raise the number in `AUDIO` in `sw.js`.

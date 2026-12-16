@@ -16,6 +16,10 @@ window.QN_CONFIG = {
     { id: "lifetime", name: "Lifetime", price: "$59.99",    note: "One payment, every story forever",    badge: "",           paddlePriceId: "pri_01m99wrrbhe3nz9rbpy1ycb84p" }
   ],
 
+  // Sign-in by a code typed into the app. Needed for iPhone, where an email link opens Safari, not the installed app.
+  // First do step 7 in SETUP.md, then change this to true.
+  EMAIL_CODE: false,
+
   // Shown for people who want to pay by bank transfer instead of card
   CONTACT_EMAIL: "nidakashif.freelancer@gmail.com",
   BRAND: "Qissa Nest",

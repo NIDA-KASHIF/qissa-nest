@@ -1,0 +1,19 @@
+{
+  "id": "/qissa-nest/app.html",
+  "name": "Qissa Nest: Islamic bedtime stories",
+  "short_name": "Qissa Nest",
+  "description": "A 5-minute Islamic bedtime story each night, with a dua, a gentle quiz and a streak.",
+  "start_url": "app.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#18214a",
+  "theme_color": "#18214a",
+  "lang": "en",
+  "categories": ["kids", "education", "books"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
