@@ -217,4 +217,6 @@
       <g transform="translate(200 100)"><g><animateTransform attributeName="transform" type="scale" values="1;1.12;1" dur="1.8s" repeatCount="indefinite"/>${heart(0, 0, .8, "#f5c04a")}</g></g>
       ${fadeTxt(200, 200, "No blame on you today", 18, "#f3eefc", 1, 5)}`),
   });
+  // shared with scenes3.js
+  Object.assign(K, { txt, fadeTxt, bob, sky, silo, camel, houses, tree, mountains, heart, idol });
 })();

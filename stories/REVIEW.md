@@ -1,6 +1,6 @@
 # Qissa Nest — stories for review
 
-Generated from stories/stories.js and stories/stories2.js. Please check every line, dua and reference before launch.
+Generated from stories/stories.js, stories/stories2.js and stories/stories3.js. Please check every line, dua and reference before launch.
 
 ---
 
@@ -447,3 +447,193 @@ Now close your eyes. Goodnight, little one. Fi amanillah.
 1. What did Yusuf see in his dream? — **Eleven stars, the sun and the moon**
 2. Where did the brothers throw Yusuf? — **Into a deep well**
 3. What did Yusuf say to his brothers at the end? — **No blame on you today**
+
+---
+
+## Night 8: Sulaiman and the Ants
+
+**Ages** 4–9 · **Lesson** Say thank you to Allah for every gift, and be gentle with everyone, even someone as small as an ant.
+
+**Sources** Surah An-Naml 27:15–19 · Saba 34:12–13 · Sad 38:35–36
+
+### Opening
+
+Bismillah. Are you warm and cosy? Tonight's story is about a great king, a huge army, and somebody very, very small.
+
+### A king with special gifts
+
+Prophet Sulaiman, alayhis salam, was the son of Prophet Dawud. Allah gave them both knowledge, and they said, "All praise is for Allah."
+
+Allah made Sulaiman a king, and gave him wonderful gifts. Do you know what one of them was? He could understand the language of the birds! Tweet, tweet! When the birds sang, Sulaiman knew what they were saying.
+
+Allah even gave him the wind. It blew gently, by Allah's command, wherever Sulaiman wanted to go. Whoosh!
+
+### The great march
+
+One day, Sulaiman set out with his whole army. There were people, and there were jinn, and there were birds flying above. They marched in neat, straight rows.
+
+Tramp, tramp, tramp! The ground shook under so many feet. And on they went, until they came to a valley.
+
+### The valley of the ants
+
+It was the valley of the ants! Tiny ants were busy everywhere, walking in little lines, in and out of their little homes.
+
+Then one ant felt the ground shake. She called out to all the others: "O ants! Go into your homes, so that Sulaiman and his army don't step on you without noticing!"
+
+What a kind little ant! She did not only run and save herself. She warned everybody. And she was fair too. She knew the army would never hurt them on purpose.
+
+### A smile and a thank you
+
+Now, who do you think could hear that tiny voice? Sulaiman! Allah let him understand her. And he smiled, and laughed softly at her words.
+
+Sulaiman was a mighty king. But he did not say, "Look how great I am." He thought of Allah, who had given him everything, and he made dua.
+
+He said: My Lord, help me to be thankful for the blessings You gave me and my parents, and to do good things that please You. And let me, by Your mercy, be among Your good servants.
+
+### Goodnight
+
+So what did we learn tonight? Everything good we have is a gift from Allah. So we say thank you to Him, just like Sulaiman.
+
+And we can be like the little ant, who looked after her friends. Nobody is too small to do something good.
+
+Now close your eyes. Goodnight, little one. Fi amanillah.
+
+### Dua
+
+رَبِّ أَوْزِعْنِيٓ أَنْ أَشْكُرَ نِعْمَتَكَ ٱلَّتِيٓ أَنْعَمْتَ عَلَيَّ وَعَلَىٰ وَٰلِدَيَّ
+
+*Rabbi awzi'ni an ashkura ni'matakal-lati an'amta 'alayya wa 'ala walidayya* — My Lord, help me to be thankful for Your blessings, which You have given to me and to my parents. (Surah An-Naml 27:19, the first part of the dua)
+
+### Quiz
+
+1. What special gift did Allah give Sulaiman? — **He could understand the birds**
+2. What did the little ant tell the other ants? — **Go into your homes**
+3. What did Sulaiman do when he heard the ant? — **He smiled and thanked Allah**
+
+---
+
+## Night 9: Salih and the She-Camel
+
+**Ages** 5–9 · **Lesson** Listen to good advice, share with others, and be gentle with animals. Allah takes care of those who believe in Him.
+
+**Sources** Surah Al-A'raf 7:73–79 · Hud 11:61–68 · Ash-Shu'ara 26:141–159 · Al-Qamar 54:27–29 · Ash-Shams 91:11–15
+
+### Opening
+
+Bismillah. Snuggle in. Tonight's story is about houses made inside mountains, and a very special camel.
+
+### Homes in the rock
+
+Long ago there lived a people called Thamud. They were strong and clever. Chip, chip, chip! They carved their homes right into the mountains.
+
+Allah had given them gardens and springs of water, fields of crops, and palm trees full of soft, sweet dates. But they forgot to thank Allah. They worshipped other things instead.
+
+### A trusted messenger
+
+So Allah sent them Prophet Salih, alayhis salam. He was one of their own people. "Worship Allah," he told them. "He made you and gave you this land. Ask Him to forgive you, and turn back to Him. My Lord is near, and He answers."
+
+Some of the people believed him. But the proud ones said, "You are only a man like us. Bring us a sign, if you are telling the truth!"
+
+### The she-camel of Allah
+
+Then Allah sent them a sign: a special she-camel. "This is the she-camel of Allah," Salih said. "Let her eat on Allah's land, and do not hurt her."
+
+And there was a rule about the water. One day was the camel's turn to drink. The next day was the people's turn. Her day, their day. Her day, their day.
+
+It was a fair way to share. All they had to do was take turns, and be gentle with her. Could they do it?
+
+### They did not listen
+
+Sadly, no. The proud ones did not want to obey Allah. They called one of their men, and he hurt the she-camel, even though Salih had warned them not to. It was a very wrong thing to do.
+
+Salih told them, "Enjoy your homes for three more days. This is a promise that will come true." One day. Two days. Three days.
+
+### Safe with Allah
+
+Then Allah's command came, with a mighty sound, and the proud people who did wrong were gone. Their strong stone houses could not help them.
+
+But Allah saved Salih and the people who believed with him. By His mercy, they were safe. Allah never forgets those who believe in Him.
+
+### Goodnight
+
+So what did we learn tonight? We listen when someone gives us good advice. We share, and we take turns.
+
+And we are gentle with animals. They belong to Allah, and He sees how we treat them.
+
+Now close your eyes. Goodnight, little one. Fi amanillah.
+
+### Dua
+
+إِنَّ رَبِّي قَرِيبٌ مُّجِيبٌ
+
+*Inna Rabbi qaribum mujib* — Indeed, my Lord is near, and He answers. (Surah Hud 11:61)
+
+### Quiz
+
+1. Where did the people of Thamud carve their homes? — **In the mountains**
+2. How did the people and the she-camel share the water? — **They took turns, one day each**
+3. Who did Allah keep safe? — **Salih and those who believed**
+
+---
+
+## Night 10: The Sleepers of the Cave
+
+**Ages** 5–9 · **Lesson** Be brave and stay with what is right. When we turn to Allah, He looks after us.
+
+**Sources** Surah Al-Kahf 18:9–26
+
+### Opening
+
+Bismillah. Is your pillow soft? Tonight's story is about the longest sleep you have ever heard of!
+
+### Brave young hearts
+
+Long ago, there was a city where the people worshipped other things instead of Allah. But a few young people there believed in Allah alone.
+
+Allah made their hearts strong. They stood up and said, "Our Lord is the Lord of the heavens and the earth. We will never call on anyone besides Him!"
+
+### Into the cave
+
+It was not safe for them to stay. The people wanted to hurt them, or make them give up their faith. So they left their city, and they went to a cave to hide. Their dog was with them too.
+
+Inside the cave, they made dua: Our Lord, give us mercy from You, and guide us to do what is right.
+
+### The long, long sleep
+
+And Allah answered them in an amazing way. He gave them sleep. Deep, quiet, peaceful sleep. Shhh.
+
+Every morning the sun rose, and leaned away from their cave. Every evening it set, and passed them by. Its light never troubled them.
+
+Allah turned them gently, to the right and to the left. And their dog lay at the doorway, with his front paws stretched out.
+
+They slept all night. They slept all week. They slept for years and years. Three hundred years, and nine more!
+
+### Good morning!
+
+Then Allah woke them up. "How long did we sleep?" one of them asked. "A day," they said, "or part of a day." Then they said, "Your Lord knows best how long."
+
+They were hungry! So they gave one of them a silver coin and said, "Go to the city, find the best, purest food, and bring us some. Be gentle and careful."
+
+### Allah's promise is true
+
+But hundreds of years had gone by! The people of the city found out about them. And it showed everyone something very important: Allah's promise is true. He can wake people after hundreds of years, and one day He will bring everyone back to life.
+
+How many sleepers were there? People guessed three, or five, or seven. But Allah tells us to say: My Lord knows best how many they were.
+
+### Goodnight
+
+So what did we learn tonight? The young people were brave and stayed with what is right. They asked Allah for help, and Allah took care of them, even while they slept.
+
+He takes care of you too, while you sleep. Now close your eyes. Goodnight, little one. Fi amanillah.
+
+### Dua
+
+رَبَّنَآ ءَاتِنَا مِن لَّدُنكَ رَحْمَةً وَهَيِّئْ لَنَا مِنْ أَمْرِنَا رَشَدًا
+
+*Rabbana atina min ladunka rahmatan wa hayyi' lana min amrina rashada* — Our Lord, give us mercy from You, and guide us to what is right in all that we do. (Surah Al-Kahf 18:10)
+
+### Quiz
+
+1. Where did the young people go to hide? — **In a cave**
+2. Who lay at the doorway of the cave? — **Their dog**
+3. How long did they sleep? — **More than three hundred years**

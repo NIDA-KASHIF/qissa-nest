@@ -1,8 +1,8 @@
 // Lets Qissa Nest open and play stories without internet.
 // Pages and stories: newest from the network, saved copy when offline. Narration: saved the first time it plays.
 // After replacing an audio file under the same name, raise the number in AUDIO.
-const SHELL = "qissa-nest-shell-1", AUDIO = "qissa-nest-audio-1";
-const FILES = ["app.html", "index.html", "config.js", "manifest.webmanifest", "assets/fonts.css", "assets/fredoka.woff2", "assets/nunito.woff2", "assets/supabase.js", "assets/install.js", "stories/stories.js", "stories/stories2.js", "stories/scenes.js", "stories/scenes2.js", "icons/icon.svg", "icons/icon-192.png"];
+const SHELL = "qissa-nest-shell-2", AUDIO = "qissa-nest-audio-1";
+const FILES = ["app.html", "index.html", "config.js", "manifest.webmanifest", "assets/fonts.css", "assets/fredoka.woff2", "assets/nunito.woff2", "assets/supabase.js", "assets/install.js", "stories/stories.js", "stories/stories2.js", "stories/stories3.js", "stories/scenes.js", "stories/scenes2.js", "stories/scenes3.js", "icons/icon.svg", "icons/icon-192.png"];
 self.addEventListener("install", e => e.waitUntil(caches.open(SHELL).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith("qissa-nest-") && n !== SHELL && n !== AUDIO).map(n => caches.delete(n)))).then(() => self.clients.claim())));
 
